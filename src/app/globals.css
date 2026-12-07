@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0a10;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0a10;
+}
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+/* ---- editor surface ---- */
+.ProseMirror {
+  outline: none;
+  min-height: 60vh;
+  caret-color: #a78bfa;
+}
+
+.ProseMirror > * + * {
+  margin-top: 0.75em;
+}
+
+.ProseMirror h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: 1.25em;
+}
+.ProseMirror h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1em;
+}
+.ProseMirror h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0.75em;
+}
+
+.ProseMirror p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e4e4e7;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.5rem;
+}
+.ProseMirror ul li {
+  list-style: disc;
+}
+.ProseMirror ol li {
+  list-style: decimal;
+}
+.ProseMirror li > p {
+  margin: 0.25rem 0;
+}
+
+.ProseMirror blockquote {
+  border-left: 2px solid #8b5cf6;
+  padding-left: 1rem;
+  font-style: italic;
+  color: #a1a1aa;
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.ProseMirror code {
+  font-family: var(--font-mono), monospace;
+  background: #1f1f23;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 0.88em;
+  color: #e4e4e7;
+}
+
+.ProseMirror pre {
+  background: #0a0810;
+  border: 1px solid #27272a;
+  color: #e4e4e7;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: var(--font-mono), monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+.ProseMirror a {
+  color: #a78bfa;
+  text-decoration: underline;
+  text-decoration-color: rgba(167, 139, 250, 0.4);
+  text-underline-offset: 2px;
+}
+
+.ProseMirror hr {
+  border: 0;
+  border-top: 1px solid #27272a;
+  margin: 1.5rem 0;
+}
+
+/* placeholder */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #52525b;
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+
+/* task lists */
+ul[data-type='taskList'] {
+  list-style: none;
+  padding: 0;
+}
+ul[data-type='taskList'] li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+ul[data-type='taskList'] li > label {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+ul[data-type='taskList'] input[type='checkbox'] {
+  accent-color: #8b5cf6;
+}
+
+/* ---- collaborative caret ---- */
+.collaboration-cursor__caret {
+  border-left: 1px solid;
+  border-right: 1px solid;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+.collaboration-cursor__label {
+  border-radius: 3px 3px 3px 0;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  left: -1px;
+  line-height: normal;
+  padding: 0.1rem 0.3rem;
+  position: absolute;
+  top: -1.2em;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ---- selection ---- */
+.ProseMirror ::selection {
+  background: rgba(139, 92, 246, 0.25);
+}
+
+/* ---- grain / noise backdrop ---- */
+.grain {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(236, 72, 153, 0.05) 0%, transparent 40%);
+}
+
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.card-grad {
+  background: linear-gradient(140deg, rgba(139, 92, 246, 0.06) 0%, rgba(24, 24, 27, 0.4) 50%);
+  border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+/* ---- block hover handles ---- */
+.block-handle-anchor {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

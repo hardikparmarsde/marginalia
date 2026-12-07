@@ -1,0 +1,17 @@
+{
+  "name": "Marginalia",
+  "short_name": "Marginalia",
+  "description": "A collaborative notebook for engineers who think in text.",
+  "start_url": "/notes",
+  "display": "standalone",
+  "background_color": "#0b0a10",
+  "theme_color": "#0b0a10",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
