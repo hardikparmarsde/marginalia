@@ -114,12 +114,17 @@ export function EditorSurface({ docId }: Props) {
         },
       },
       onUpdate: ({ editor }) => {
-        const text = editor.getText();
-        const words = text.trim().length ? text.trim().split(/\s+/).length : 0;
-        setStats((s) => ({ ...s, words }));
-        if (doc) {
-          updateMeta(doc.id, { words });
-          touch(doc.id);
+        try {
+          const text = editor.getText() ?? '';
+          const trimmed = text.trim();
+          const words = trimmed.length ? trimmed.split(/\s+/).length : 0;
+          setStats((s) => ({ ...s, words }));
+          if (doc) {
+            updateMeta(doc.id, { words });
+            touch(doc.id);
+          }
+        } catch {
+          /* editor not ready during initial collab sync — safe to skip */
         }
       },
       immediatelyRender: false,

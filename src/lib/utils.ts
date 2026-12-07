@@ -42,8 +42,10 @@ export function colorFor(seed: string): string {
   return PALETTE[h % PALETTE.length];
 }
 
-export function initialsFor(name: string): string {
-  const parts = name.trim().split(/\s+/);
+export function initialsFor(name: string | null | undefined): string {
+  const safe = (name ?? '').trim();
+  if (!safe) return '··';
+  const parts = safe.split(/\s+/);
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }

@@ -16,9 +16,9 @@ export function Presence({ handle }: { handle: CollabHandle | null }) {
       const list: Peer[] = [];
       aw.getStates().forEach((state, id) => {
         if (id === aw.clientID) return;
-        const u = (state as { user?: { name: string; color: string } }).user;
+        const u = (state as { user?: { name?: string; color?: string } }).user;
         if (!u) return;
-        list.push({ id, name: u.name, color: u.color });
+        list.push({ id, name: u.name ?? 'anon', color: u.color ?? '#a78bfa' });
       });
       setPeers(list);
     };
