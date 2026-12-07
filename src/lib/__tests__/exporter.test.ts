@@ -11,9 +11,7 @@ let lastClickedDownload = '';
 let lastBlobContent = '';
 
 beforeAll(() => {
-  // @ts-expect-error — jsdom polyfill
   URL.createObjectURL = jest.fn(() => 'blob:mock');
-  // @ts-expect-error — jsdom polyfill
   URL.revokeObjectURL = jest.fn();
   // Intercept click + capture the download attribute before the element is removed
   const origAppend = document.body.appendChild.bind(document.body);
