@@ -163,15 +163,29 @@ ul[data-type='taskList'] input[type='checkbox'] {
 .collaboration-cursor__label {
   border-radius: 3px 3px 3px 0;
   color: #fff;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 600;
   left: -1px;
-  line-height: normal;
-  padding: 0.1rem 0.3rem;
+  line-height: 1;
+  padding: 2px 5px;
   position: absolute;
-  top: -1.2em;
+  top: -1.5em;
   user-select: none;
   white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 10;
+  pointer-events: none;
+  animation: collabLabelFade 3s forwards;
+}
+.collaboration-cursor__caret:hover .collaboration-cursor__label {
+  animation: none;
+  opacity: 1;
+}
+@keyframes collabLabelFade {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* ---- selection ---- */

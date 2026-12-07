@@ -221,7 +221,7 @@ export function EditorSurface({ docId }: Props) {
           <div className="flex items-center gap-3 text-xs text-zinc-500 mb-4">
             <span>Updated {formatRelative(doc.updatedAt)}</span>
             <span className="text-zinc-700">·</span>
-            <span>{stats.words.toLocaleString()} words</span>
+            <span>{stats.words.toLocaleString()} {stats.words === 1 ? 'word' : 'words'}</span>
             <span className="text-zinc-700">·</span>
             <span className="text-emerald-400 flex items-center gap-1">
               <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />

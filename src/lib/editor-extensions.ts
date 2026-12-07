@@ -62,6 +62,23 @@ export function buildExtensions(collab: CollabHandle | null) {
       ? [
           CollaborationCursor.configure({
             provider: collab.provider,
+            render: (user: { name?: string; color?: string }) => {
+              const color = user.color || '#a78bfa';
+              const rawName = user.name || 'guest';
+              // Collapse any name that starts with "user-" / "client-" to just "guest"
+              const name = /^(user|client)-/i.test(rawName) ? 'guest' : rawName;
+
+              const cursor = document.createElement('span');
+              cursor.classList.add('collaboration-cursor__caret');
+              cursor.style.borderColor = color;
+
+              const label = document.createElement('div');
+              label.classList.add('collaboration-cursor__label');
+              label.style.backgroundColor = color;
+              label.textContent = name;
+              cursor.appendChild(label);
+              return cursor;
+            },
           }),
         ]
       : []),
