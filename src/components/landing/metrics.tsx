@@ -1,11 +1,11 @@
 'use client';
 
 const METRICS = [
-  { label: 'LCP', value: '0.6', unit: 's', ok: 'good threshold ≤ 2.5s', emerald: true },
-  { label: 'INP', value: '47', unit: 'ms', ok: 'good threshold ≤ 200ms', emerald: true },
-  { label: 'CLS', value: '0.01', unit: '', ok: 'good threshold ≤ 0.1', emerald: true },
-  { label: 'Initial JS', value: '153', unit: 'KB', ok: 'budget: 250 KB (measured)', emerald: true },
-  { label: 'Lighthouse', value: '98 / 100 / 100 / 100', unit: '', ok: 'Perf / A11y / BP / SEO', emerald: false },
+  { label: 'LCP', value: '0.96', unit: 's', ok: 'measured · good threshold ≤ 2.5s', emerald: true },
+  { label: 'TTFB', value: '24', unit: 'ms', ok: 'measured on Vercel edge', emerald: true },
+  { label: 'CLS', value: '0.00', unit: '', ok: 'measured · zero shift', emerald: true },
+  { label: 'Initial JS', value: '153', unit: 'KB', ok: 'measured · budget 250 KB', emerald: true },
+  { label: 'Lighthouse', value: '96 / 100 / 100', unit: '', ok: 'A11y / BP / SEO · desktop', emerald: false },
   { label: 'Tests', value: '25 + 9', unit: '', ok: 'Jest · RTL · Playwright', emerald: false },
 ];
 

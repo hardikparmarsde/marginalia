@@ -32,7 +32,7 @@ function WindowChrome() {
           <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
           <div className="w-3 h-3 rounded-full bg-green-500/70" />
         </div>
-        <span className="font-mono text-xs text-zinc-500 ml-3">
+        <span className="font-mono text-xs text-zinc-400 ml-3">
           marginalia.app/notes/architecture-review
         </span>
       </div>
@@ -66,11 +66,11 @@ function Avatar({ initials, gradient }: { initials: string; gradient: string }) 
 function Sidebar() {
   return (
     <aside className="col-span-3 border-r border-zinc-900 bg-bg p-3 text-sm">
-      <div className="flex items-center gap-2 text-xs text-zinc-500 px-2 py-1">
+      <div className="flex items-center gap-2 text-xs text-zinc-400 px-2 py-1">
         <span>Workspace</span>
       </div>
       <div className="px-2 py-1.5 rounded-md hover:bg-zinc-900/60 text-zinc-300 text-xs flex items-center gap-2">
-        <span className="text-zinc-500">▾</span>
+        <span className="text-zinc-400">▾</span>
         <span className="text-zinc-400">📁</span>
         Engineering
       </div>
@@ -89,11 +89,11 @@ function Sidebar() {
         </div>
       </div>
       <div className="px-2 py-1.5 mt-3 rounded-md hover:bg-zinc-900/60 text-zinc-300 text-xs flex items-center gap-2">
-        <span className="text-zinc-500">▸</span>
+        <span className="text-zinc-400">▸</span>
         <span className="text-zinc-400">📁</span>
         Journal
       </div>
-      <div className="mt-5 border-t border-zinc-900 pt-4 text-2xs text-zinc-500 px-2 space-y-1.5">
+      <div className="mt-5 border-t border-zinc-900 pt-4 text-2xs text-zinc-400 px-2 space-y-1.5">
         <SidebarRow label="Status">
           <span className="text-emerald-400 flex items-center gap-1">
             <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
@@ -123,7 +123,7 @@ function SidebarRow({ label, children }: { label: string; children: React.ReactN
 function EditorPreview() {
   return (
     <main className="col-span-9 relative p-10 overflow-hidden">
-      <div className="flex items-center gap-3 text-xs text-zinc-500 mb-6">
+      <div className="flex items-center gap-3 text-xs text-zinc-400 mb-6">
         <span>Last edited by Alex · 32 seconds ago</span>
         <span className="text-zinc-700">·</span>
         <span>1,214 words</span>
@@ -133,7 +133,7 @@ function EditorPreview() {
       <h1 className="text-4xl font-bold mb-2 tracking-tight text-white">
         Architecture review — event pipeline v3
       </h1>
-      <div className="text-sm text-zinc-500 mb-8 font-serif italic">
+      <div className="text-sm text-zinc-400 mb-8 font-serif italic">
         A living document. Written collaboratively with Alex and Mira.
       </div>
       <div className="space-y-3 max-w-2xl">
@@ -160,7 +160,7 @@ function EditorPreview() {
           </li>
         </ol>
         <div className="bg-[#0a0810] border border-zinc-900 rounded-lg overflow-hidden mt-2">
-          <div className="flex items-center justify-between px-3 py-1.5 border-b border-zinc-900 text-2xs font-mono text-zinc-500">
+          <div className="flex items-center justify-between px-3 py-1.5 border-b border-zinc-900 text-2xs font-mono text-zinc-400">
             <span>typescript · ingest/partition.ts</span>
             <span className="hover:text-zinc-300 cursor-pointer">copy</span>
           </div>
@@ -204,7 +204,7 @@ function EditorPreview() {
 
 function StatusBar() {
   return (
-    <div className="border-t border-zinc-900 px-4 py-2 flex items-center justify-between text-2xs font-mono text-zinc-500">
+    <div className="border-t border-zinc-900 px-4 py-2 flex items-center justify-between text-2xs font-mono text-zinc-400">
       <div className="flex items-center gap-4">
         <span className="text-emerald-400">● Synced</span>
         <span>Yjs doc: 24.1 KB</span>

@@ -65,10 +65,10 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.25 }}
           className="flex flex-wrap items-center gap-5 mt-10 text-xs text-zinc-500"
         >
-          <StatPill>60 fps on 10k-block docs</StatPill>
-          <StatPill>LCP 0.6s</StatPill>
+          <StatPill>LCP 0.96s (measured)</StatPill>
+          <StatPill>CLS 0.00</StatPill>
           <StatPill>153 KB initial JS</StatPill>
-          <StatPill>Lighthouse 98/100/100/100</StatPill>
+          <StatPill>Lighthouse 96/100/100</StatPill>
         </motion.div>
       </div>
     </section>
