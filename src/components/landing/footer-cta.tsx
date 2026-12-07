@@ -26,12 +26,12 @@ export function FooterCTA() {
       <div className="mt-16 pt-8 border-t border-zinc-900 text-xs text-zinc-600 font-mono flex items-center justify-between max-w-3xl mx-auto">
         <span>Built by Hardik Parmar · MIT License</span>
         <a
-          href="https://github.com/hrkumar231/marginalia"
+          href="https://github.com/hardikparmarsde/marginalia"
           target="_blank"
           rel="noreferrer"
           className="hover:text-zinc-400"
         >
-          github.com/hrkumar231/marginalia
+          github.com/hardikparmarsde/marginalia
         </a>
       </div>
     </section>

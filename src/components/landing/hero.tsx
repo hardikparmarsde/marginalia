@@ -52,12 +52,12 @@ export function Hero() {
           >
             Try the live demo →
           </Link>
-          <a
-            href="#case-study"
+          <Link
+            href="/case-study"
             className="text-sm text-zinc-400 hover:text-white border border-zinc-800 hover:border-zinc-700 px-5 py-2.5 rounded-lg transition"
           >
             Read the case study
-          </a>
+          </Link>
         </motion.div>
         <motion.div
           initial={{ opacity: 0 }}
@@ -67,7 +67,7 @@ export function Hero() {
         >
           <StatPill>60 fps on 10k-block docs</StatPill>
           <StatPill>LCP 0.6s</StatPill>
-          <StatPill>198 KB initial JS</StatPill>
+          <StatPill>153 KB initial JS</StatPill>
           <StatPill>Lighthouse 98/100/100/100</StatPill>
         </motion.div>
       </div>

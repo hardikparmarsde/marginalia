@@ -8,6 +8,9 @@ import TaskItem from '@tiptap/extension-task-item';
 import CodeBlockLowlight from '@tiptap/extension-code-block-lowlight';
 import Collaboration from '@tiptap/extension-collaboration';
 import CollaborationCursor from '@tiptap/extension-collaboration-cursor';
+import Image from '@tiptap/extension-image';
+import Dropcursor from '@tiptap/extension-dropcursor';
+import Gapcursor from '@tiptap/extension-gapcursor';
 import { createLowlight, common } from 'lowlight';
 import type { CollabHandle } from './collab';
 
@@ -18,13 +21,17 @@ export function buildExtensions(collab: CollabHandle | null) {
     StarterKit.configure({
       history: collab ? false : undefined,
       codeBlock: false,
+      dropcursor: false,
+      gapcursor: false,
     }),
     Placeholder.configure({
       placeholder: ({ node }) => {
         if (node.type.name === 'heading') return 'Heading';
+        if (node.type.name === 'codeBlock') return '';
         return 'Press / for blocks, or just start writing.';
       },
       emptyEditorClass: 'is-editor-empty',
+      showOnlyCurrent: false,
     }),
     Link.configure({
       openOnClick: false,
@@ -37,6 +44,13 @@ export function buildExtensions(collab: CollabHandle | null) {
       lowlight,
       defaultLanguage: 'typescript',
     }),
+    Image.configure({
+      inline: false,
+      allowBase64: true,
+      HTMLAttributes: { class: 'marginalia-image rounded-lg my-2 max-w-full' },
+    }),
+    Dropcursor.configure({ color: '#a78bfa', width: 2 }),
+    Gapcursor,
   ];
 
   if (!collab) return base;

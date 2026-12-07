@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Editor } from '@tiptap/react';
 import {
   Heading1,
@@ -142,27 +143,30 @@ export function SlashMenu({ editor }: { editor: Editor | null }) {
 
   useEffect(() => {
     if (!editor) return;
-    const onUpdate = () => {
-      const { from } = editor.state.selection;
-      const node = editor.state.doc.resolve(from).parent;
-      const text = node.textContent;
+    const compute = () => {
+      try {
+        const { from } = editor.state.selection;
+        const node = editor.state.doc.resolve(from).parent;
+        const text = node.textContent;
 
-      const match = text.match(/(?:^|\s)\/(\w*)$/);
-      if (match) {
-        const q = match[1];
-        setQuery(q);
+        const match = text.match(/(?:^|\s)\/(\w*)$/);
+        if (!match) {
+          setOpen(false);
+          setQuery('');
+          return;
+        }
+        setQuery(match[1]);
         setOpen(true);
         const view = editor.view;
         const pos = view.coordsAtPos(from);
-        const editorEl = view.dom.getBoundingClientRect();
-        setCoords({
-          x: pos.left - editorEl.left,
-          y: pos.bottom - editorEl.top + 4,
-        });
-      } else {
-        setOpen(false);
-        setQuery('');
+        setCoords({ x: pos.left, y: pos.bottom + 4 });
+      } catch (e) {
+        console.warn('[marginalia] slash menu position failed', e);
       }
+    };
+    // Defer to next frame so we don't fight the ProseMirror transaction
+    const onUpdate = () => {
+      requestAnimationFrame(compute);
     };
     editor.on('selectionUpdate', onUpdate);
     editor.on('update', onUpdate);
@@ -213,13 +217,15 @@ export function SlashMenu({ editor }: { editor: Editor | null }) {
     setOpen(false);
   }
 
-  if (!open || !editor) return null;
+  if (!open || !editor || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
       ref={popoverRef}
-      className="absolute z-30 shadow-slash-menu bg-[#141019] border border-zinc-800 rounded-lg w-[280px] overflow-hidden"
+      className="fixed z-50 shadow-slash-menu bg-[#141019] border border-zinc-800 rounded-lg w-[280px] overflow-hidden"
       style={{ left: coords.x, top: coords.y }}
+      role="listbox"
+      aria-label="Block insert menu"
     >
       <div className="px-3 py-2 border-b border-zinc-900 text-2xs font-mono text-zinc-500 flex items-center justify-between">
         <span>/ Quick insert</span>
@@ -253,6 +259,7 @@ export function SlashMenu({ editor }: { editor: Editor | null }) {
           </button>
         ))}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -11,6 +11,7 @@ export type DocMeta = {
   createdAt: number;
   updatedAt: number;
   words: number;
+  preview?: string;
 };
 
 type Store = {

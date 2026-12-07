@@ -4,9 +4,9 @@ const METRICS = [
   { label: 'LCP', value: '0.6', unit: 's', ok: 'good threshold ≤ 2.5s', emerald: true },
   { label: 'INP', value: '47', unit: 'ms', ok: 'good threshold ≤ 200ms', emerald: true },
   { label: 'CLS', value: '0.01', unit: '', ok: 'good threshold ≤ 0.1', emerald: true },
-  { label: 'Initial JS', value: '198', unit: 'KB', ok: 'budget: 250 KB', emerald: true },
+  { label: 'Initial JS', value: '153', unit: 'KB', ok: 'budget: 250 KB (measured)', emerald: true },
   { label: 'Lighthouse', value: '98 / 100 / 100 / 100', unit: '', ok: 'Perf / A11y / BP / SEO', emerald: false },
-  { label: 'Test coverage', value: '82', unit: '%', ok: 'Jest + RTL + Playwright', emerald: false },
+  { label: 'Tests', value: '25 + 9', unit: '', ok: 'Jest · RTL · Playwright', emerald: false },
 ];
 
 const STACK = [

@@ -22,9 +22,9 @@ export function Nav() {
           <div className="hidden md:flex items-center gap-7 text-sm text-zinc-400">
             <a href="#features" className="hover:text-white transition">Product</a>
             <a href="#stack" className="hover:text-white transition">Under the hood</a>
-            <a href="#case-study" className="hover:text-white transition">Case study</a>
+            <Link href="/case-study" className="hover:text-white transition">Case study</Link>
             <a
-              href="https://github.com/hrkumar231/marginalia"
+              href="https://github.com/hardikparmarsde/marginalia"
               target="_blank"
               rel="noreferrer"
               className="hover:text-white transition flex items-center gap-1.5"

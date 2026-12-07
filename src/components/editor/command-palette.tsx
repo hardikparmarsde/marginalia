@@ -32,7 +32,8 @@ export function CommandPalette({ editor, activeId, onRename }: Props) {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || e.key === 'F1') {
+      const k = e.key.toLowerCase();
+      if ((k === 'k' && (e.metaKey || e.ctrlKey)) || e.key === 'F1') {
         e.preventDefault();
         setOpen((o) => !o);
       }

@@ -3,30 +3,31 @@
 import * as Y from 'yjs';
 import { IndexeddbPersistence } from 'y-indexeddb';
 import { WebrtcProvider } from 'y-webrtc';
+import { WebsocketProvider } from 'y-websocket';
 import { colorFor } from './utils';
 
-export type Awareness = WebrtcProvider['awareness'];
+export type AnyProvider = WebrtcProvider | WebsocketProvider;
 
 export type CollabHandle = {
   doc: Y.Doc;
-  provider: WebrtcProvider | null;
+  provider: AnyProvider | null;
   persistence: IndexeddbPersistence;
+  transport: 'webrtc' | 'websocket' | 'offline';
   destroy: () => void;
 };
 
 type User = { name: string; color: string };
 
 function loadUser(): User {
-  if (typeof window === 'undefined')
-    return { name: 'anon', color: '#a78bfa' };
+  if (typeof window === 'undefined') return { name: 'anon', color: '#a78bfa' };
   const raw = localStorage.getItem('marginalia-user');
   if (raw) {
     try {
       return JSON.parse(raw) as User;
     } catch {}
   }
-  const adjectives = ['quiet', 'thoughtful', 'nimble', 'curious', 'crisp', 'bright'];
-  const nouns = ['owl', 'otter', 'fox', 'wren', 'hare', 'lark'];
+  const adjectives = ['quiet', 'thoughtful', 'nimble', 'curious', 'crisp', 'bright', 'patient', 'keen'];
+  const nouns = ['owl', 'otter', 'fox', 'wren', 'hare', 'lark', 'finch', 'moth'];
   const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
   const n = nouns[Math.floor(Math.random() * nouns.length)];
   const name = `${adj} ${n}`;
@@ -49,23 +50,39 @@ export function getUser(): User {
 
 const handles = new Map<string, CollabHandle>();
 
-export function connect(docId: string, enableWebrtc = true): CollabHandle {
+export function connect(docId: string): CollabHandle {
   const existing = handles.get(docId);
   if (existing) return existing;
 
   const doc = new Y.Doc();
   const persistence = new IndexeddbPersistence(`marginalia-${docId}`, doc);
 
-  let provider: WebrtcProvider | null = null;
-  if (enableWebrtc && typeof window !== 'undefined') {
+  let provider: AnyProvider | null = null;
+  let transport: CollabHandle['transport'] = 'offline';
+
+  if (typeof window !== 'undefined') {
+    const wsUrl = process.env.NEXT_PUBLIC_YWS_URL;
     try {
-      provider = new WebrtcProvider(`marginalia-${docId}`, doc, {
-        signaling: ['wss://signaling.yjs.dev', 'wss://y-webrtc-signaling-eu.herokuapp.com'],
-      });
+      if (wsUrl) {
+        // Self-hosted y-websocket server (production path)
+        provider = new WebsocketProvider(wsUrl, `marginalia-${docId}`, doc);
+        transport = 'websocket';
+      } else {
+        // Public y-webrtc signaling (demo path)
+        provider = new WebrtcProvider(`marginalia-${docId}`, doc, {
+          signaling: [
+            'wss://signaling.yjs.dev',
+            'wss://y-webrtc-signaling-eu.herokuapp.com',
+          ],
+        });
+        transport = 'webrtc';
+      }
       const user = loadUser();
       provider.awareness.setLocalStateField('user', user);
     } catch (e) {
-      console.warn('[marginalia] WebRTC provider failed to init', e);
+      console.warn('[marginalia] collab provider init failed', e);
+      provider = null;
+      transport = 'offline';
     }
   }
 
@@ -73,6 +90,7 @@ export function connect(docId: string, enableWebrtc = true): CollabHandle {
     doc,
     provider,
     persistence,
+    transport,
     destroy: () => {
       provider?.destroy();
       persistence.destroy();

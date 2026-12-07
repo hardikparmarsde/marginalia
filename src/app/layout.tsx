@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Lora } from 'next/font/google';
+import { SWRegister } from '@/components/sw-register';
 import './globals.css';
 
 const inter = Inter({
@@ -42,7 +43,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable} ${serif.variable} dark`}>
-      <body className="bg-bg text-zinc-200 antialiased font-sans">{children}</body>
+      <body className="bg-bg text-zinc-200 antialiased font-sans">
+        <SWRegister />
+        {children}
+      </body>
     </html>
   );
 }
