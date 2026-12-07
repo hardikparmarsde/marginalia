@@ -20,6 +20,7 @@ type Store = {
   folders: string[];
   activeId: string | null;
   createDoc: (folder?: string) => string;
+  upsertStub: (id: string, folder?: string) => void;
   deleteDoc: (id: string) => void;
   renameDoc: (id: string, title: string) => void;
   updateMeta: (id: string, patch: Partial<DocMeta>) => void;
@@ -89,6 +90,26 @@ export const useDocsStore = create<Store>()(
           activeId: id,
         }));
         return id;
+      },
+
+      upsertStub: (id, folder = 'Engineering') => {
+        set((s) => {
+          if (s.docs[id]) return s;
+          const now = Date.now();
+          const doc: DocMeta = {
+            id,
+            title: 'Shared document',
+            folder,
+            createdAt: now,
+            updatedAt: now,
+            words: 0,
+          };
+          return {
+            docs: { ...s.docs, [id]: doc },
+            order: [id, ...s.order],
+            activeId: id,
+          };
+        });
       },
 
       deleteDoc: (id) => {

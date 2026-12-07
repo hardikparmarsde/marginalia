@@ -6,6 +6,7 @@ import { Share2, Command as CommandIcon, Wifi, WifiOff } from 'lucide-react';
 import { connect, type CollabHandle } from '@/lib/collab';
 import { buildExtensions } from '@/lib/editor-extensions';
 import { useDocsStore } from '@/lib/docs-store';
+import { useHydrated } from '@/lib/use-hydrated';
 import { formatRelative } from '@/lib/utils';
 import { SlashMenu } from './slash-menu';
 import { CommandPalette } from './command-palette';
@@ -24,16 +25,26 @@ export function EditorSurface({ docId }: Props) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const editorContainerRef = useRef<HTMLDivElement>(null);
 
+  const hydrated = useHydrated();
   const doc = useDocsStore((s) => s.docs[docId] ?? null);
   const renameDoc = useDocsStore((s) => s.renameDoc);
   const updateMeta = useDocsStore((s) => s.updateMeta);
   const touch = useDocsStore((s) => s.touch);
+  const upsertStub = useDocsStore((s) => s.upsertStub);
 
   useEffect(() => {
     setMounted(true);
     const h = connect(docId);
     setCollab(h);
   }, [docId]);
+
+  // If someone opened a shared link to a doc this browser has never seen,
+  // create a stub entry so the editor can open against it. The Yjs CRDT will
+  // sync actual content from the sync server (or peers) once connected.
+  useEffect(() => {
+    if (!hydrated) return;
+    if (!doc) upsertStub(docId);
+  }, [hydrated, doc, docId, upsertStub]);
 
   useEffect(() => {
     const onOn = () => setOnline(true);
@@ -163,7 +174,7 @@ export function EditorSurface({ docId }: Props) {
     setTimeout(() => setShareToast(false), 1600);
   }
 
-  if (!mounted || !doc) {
+  if (!mounted || !hydrated || !doc) {
     return (
       <div className="flex-1 flex items-center justify-center text-zinc-500 text-sm">
         Loading document...
