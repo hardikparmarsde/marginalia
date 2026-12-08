@@ -68,6 +68,7 @@ export function CommandPalette({ editor, activeId, onRename }: Props) {
 
   return (
     <div
+      data-print-hide
       className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] bg-black/60 backdrop-blur-sm"
       onClick={() => setOpen(false)}
     >

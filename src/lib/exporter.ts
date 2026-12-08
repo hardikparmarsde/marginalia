@@ -88,10 +88,14 @@ export function exportHtml(editor: Editor, title: string) {
 }
 
 export async function exportPdf(title: string) {
-  if (typeof window !== 'undefined') {
-    document.title = title;
-    window.print();
-  }
+  if (typeof window === 'undefined') return;
+  const prevTitle = document.title;
+  document.title = title;
+  // Defer so React can unmount the command palette / overlays before Chrome
+  // snapshots the DOM for the print preview.
+  await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+  window.print();
+  document.title = prevTitle;
 }
 
 function download(blob: Blob, filename: string) {

@@ -188,8 +188,8 @@ export function EditorSurface({ docId }: Props) {
   }
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-bg-elevated">
-      <div className="flex items-center justify-between px-6 py-3 border-b border-zinc-900">
+    <div className="flex-1 flex flex-col h-full bg-bg-elevated print:h-auto print:block">
+      <div className="flex items-center justify-between px-6 py-3 border-b border-zinc-900" data-print-hide>
         <div className="flex items-center gap-3 text-xs text-zinc-500 min-w-0">
           <span className="font-mono shrink-0">{doc.folder}</span>
           <span className="text-zinc-700">/</span>
@@ -216,9 +216,9 @@ export function EditorSurface({ docId }: Props) {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto scroll-smooth">
-        <div className="max-w-3xl mx-auto px-10 py-10 relative">
-          <div className="flex items-center gap-3 text-xs text-zinc-500 mb-4">
+      <div className="flex-1 overflow-y-auto scroll-smooth print:overflow-visible print:h-auto">
+        <div className="max-w-3xl mx-auto px-10 py-10 relative print:max-w-none print:mx-0 print:px-0 print:py-0">
+          <div className="flex items-center gap-3 text-xs text-zinc-500 mb-4" data-print-hide>
             <span>Updated {formatRelative(doc.updatedAt)}</span>
             <span className="text-zinc-700">·</span>
             <span>{stats.words.toLocaleString()} {stats.words === 1 ? 'word' : 'words'}</span>
@@ -258,7 +258,7 @@ export function EditorSurface({ docId }: Props) {
         </div>
       </div>
 
-      <div className="border-t border-zinc-900 px-4 py-2 flex items-center justify-between text-2xs font-mono text-zinc-500 bg-bg">
+      <div className="border-t border-zinc-900 px-4 py-2 flex items-center justify-between text-2xs font-mono text-zinc-500 bg-bg" data-print-hide>
         <div className="flex items-center gap-4">
           <span className={online ? 'text-emerald-400' : 'text-amber-400'}>
             {online ? '● Synced' : '● Offline'}

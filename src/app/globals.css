@@ -243,3 +243,83 @@ ul[data-type='taskList'] input[type='checkbox'] {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- print / save-as-PDF ----
+ * The in-app Print action calls window.print(). We strip the app chrome
+ * (sidebar, top bar, status bar, command palette, floating menus) so the PDF
+ * contains only the document title + content, laid out for paper.
+ */
+@media print {
+  :root { color-scheme: light; }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111 !important;
+  }
+
+  /* Universal hide hook — applied to every piece of app chrome */
+  [data-print-hide] { display: none !important; }
+
+  /* Floating editor UI that renders portaled / absolutely positioned */
+  [data-tippy-root],
+  .tippy-box,
+  [cmdk-overlay],
+  [cmdk-root] { display: none !important; }
+
+  /* Virtualization relies on content-visibility: auto, which skips painting
+   * off-screen blocks. For print we need the browser to lay out EVERY block,
+   * otherwise only the first viewport is captured in the PDF. */
+  .virtualized-doc .ProseMirror > * {
+    content-visibility: visible !important;
+    contain-intrinsic-size: auto !important;
+  }
+
+  /* Editor typography in print — light theme, serif-friendly */
+  .ProseMirror,
+  .ProseMirror p,
+  .ProseMirror h1,
+  .ProseMirror h2,
+  .ProseMirror h3,
+  .ProseMirror li,
+  .ProseMirror blockquote {
+    color: #111 !important;
+    background: transparent !important;
+  }
+  .ProseMirror p { font-size: 11pt; line-height: 1.6; }
+  .ProseMirror h1 { font-size: 20pt; }
+  .ProseMirror h2 { font-size: 15pt; }
+  .ProseMirror h3 { font-size: 12.5pt; }
+  .ProseMirror a { color: #111 !important; text-decoration: underline; }
+  .ProseMirror code {
+    background: #f4f4f5 !important;
+    color: #111 !important;
+    border: 1px solid #e4e4e7;
+  }
+  .ProseMirror pre {
+    background: #fafafa !important;
+    color: #111 !important;
+    border: 1px solid #e4e4e7 !important;
+  }
+  .ProseMirror blockquote {
+    border-left: 2px solid #999 !important;
+    color: #333 !important;
+  }
+
+  /* Document title (the contentEditable h1 above the ProseMirror) */
+  h1[contenteditable] {
+    color: #111 !important;
+    font-size: 24pt !important;
+  }
+
+  /* Reset the app shell and page containers so content flows naturally */
+  html, body,
+  .flex, .flex-1, .flex-col,
+  .h-screen, .w-screen,
+  .overflow-hidden, .overflow-y-auto {
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+  }
+
+  @page { margin: 18mm 16mm; }
+}
