@@ -80,9 +80,8 @@ export function exportJson(editor: Editor, title: string) {
 
 export function exportHtml(editor: Editor, title: string) {
   const content = editor.getHTML();
-  const html = `<!doctype html><meta charset="utf-8"><title>${escapeHtml(
-    title,
-  )}</title><article>${content}</article>`;
+  const safeTitle = escapeHtml(title);
+  const html = `<!doctype html><meta charset="utf-8"><title>${safeTitle}</title><article><h1>${safeTitle}</h1>${content}</article>`;
   const blob = new Blob([html], { type: 'text/html' });
   download(blob, `${slugify(title)}.html`);
 }
